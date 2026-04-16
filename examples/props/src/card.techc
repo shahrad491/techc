@@ -1,0 +1,6 @@
+template {
+  <section class="card">
+    <h2>Card component</h2>
+    <p>Typed props are on the roadmap; this example shows current component import shape.</p>
+  </section>
+}

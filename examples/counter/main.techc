@@ -1,0 +1,28 @@
+import "./main.css"
+
+#include "techc.h"
+
+signal int count = 0;
+
+void render_count(void) {
+  set_text_int("count", count);
+}
+
+void increment(void) {
+  count++;
+  render_count();
+}
+
+void decrement(void) {
+  count--;
+  render_count();
+}
+
+template {
+  <main class="example">
+    <h1>Counter</h1>
+    <p>Count: <span id="count">0</span></p>
+    <button on:click={decrement}>-</button>
+    <button on:click={increment}>+</button>
+  </main>
+}

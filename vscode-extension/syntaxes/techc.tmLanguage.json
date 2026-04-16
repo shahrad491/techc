@@ -1,0 +1,68 @@
+{
+  "name": "TechC",
+  "scopeName": "source.techc",
+  "patterns": [
+    {
+      "include": "#imports"
+    },
+    {
+      "include": "#template-block"
+    },
+    {
+      "include": "#script-block"
+    },
+    {
+      "include": "source.c"
+    }
+  ],
+  "repository": {
+    "imports": {
+      "patterns": [
+        {
+          "match": "\\b(import)\\s+(\\w+)\\s+(from)\\s+(\"[^\"]+\")",
+          "captures": {
+            "1": { "name": "keyword.control.import.techc" },
+            "2": { "name": "entity.name.type.techc" },
+            "3": { "name": "keyword.control.from.techc" },
+            "4": { "name": "string.quoted.double.techc" }
+          }
+        },
+        {
+          "match": "\\b(import)\\s+(\"[^\"]+\")",
+          "captures": {
+            "1": { "name": "keyword.control.import.techc" },
+            "2": { "name": "string.quoted.double.techc" }
+          }
+        }
+      ]
+    },
+    "template-block": {
+      "begin": "\\b(template)\\s*\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.template.techc" }
+      },
+      "patterns": [
+        {
+          "match": "\\bon:[a-zA-Z_][a-zA-Z0-9_-]*=\\{[a-zA-Z_][a-zA-Z0-9_]*\\}",
+          "name": "keyword.other.event-binding.techc"
+        },
+        {
+          "include": "text.html.basic"
+        }
+      ]
+    },
+    "script-block": {
+      "begin": "\\b(script)\\s*\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "1": { "name": "keyword.control.script.techc" }
+      },
+      "patterns": [
+        {
+          "include": "source.js"
+        }
+      ]
+    }
+  }
+}

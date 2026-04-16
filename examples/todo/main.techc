@@ -1,0 +1,16 @@
+#include "techc.h"
+
+int todos = 0;
+
+void add_todo(void) {
+  todos++;
+  set_text_int("todo-count", todos);
+}
+
+template {
+  <main>
+    <h1>Todo Example</h1>
+    <p>Total todos: <span id="todo-count">0</span></p>
+    <button on:click={add_todo}>Add Todo</button>
+  </main>
+}

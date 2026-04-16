@@ -1,0 +1,9 @@
+import Header from "./src/header.techc"
+import Counter from "./src/counter.techc"
+
+template {
+  <main>
+    <Header />
+    <Counter />
+  </main>
+}

@@ -1,0 +1,84 @@
+{
+  "name": "techc",
+  "displayName": "TechC Language Support",
+  "description": "Language support for TechC - C-first WebAssembly framework",
+  "version": "1.0.0",
+  "publisher": "techc-lang",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "techc",
+    "webassembly",
+    "wasm",
+    "c"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "techc",
+        "aliases": [
+          "TechC",
+          "techc"
+        ],
+        "extensions": [
+          ".techc"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "techc",
+        "scopeName": "source.techc",
+        "path": "./syntaxes/techc.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "techc.build",
+        "title": "TechC: Build Project"
+      },
+      {
+        "command": "techc.dev",
+        "title": "TechC: Start Dev Server"
+      },
+      {
+        "command": "techc.compile",
+        "title": "TechC: Compile Current File"
+      }
+    ],
+    "configuration": {
+      "title": "TechC",
+      "properties": {
+        "techc.compilerPath": {
+          "type": "string",
+          "default": "techc",
+          "description": "Path to TechC compiler"
+        },
+        "techc.lspPath": {
+          "type": "string",
+          "default": "techc-lsp.py",
+          "description": "Path to TechC LSP server"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^8.1.0"
+  }
+}

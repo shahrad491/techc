@@ -1,0 +1,15 @@
+#include "techc.h"
+
+int count = 0;
+
+void increment(void) {
+  count++;
+  set_text_int("nested-count", count);
+}
+
+template {
+  <section>
+    <p>Nested count: <span id="nested-count">0</span></p>
+    <button on:click={increment}>Increment</button>
+  </section>
+}
